@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { siteData } from '../data/site';
 
 const agentColors: Record<string, string> = {
   'Claude Code': 'from-orange-400 to-amber-500',
@@ -19,6 +18,21 @@ const agentColors: Record<string, string> = {
   'Pi': 'from-emerald-400 to-teal-500',
   'Hermes': 'from-amber-400 to-orange-500',
 };
+
+const agentCategories: { name: string; agents: string[] }[] = [
+  {
+    name: 'IDE Agents',
+    agents: ['Claude Code', 'Cursor', 'VS Code Copilot', 'Windsurf', 'Kiro IDE', 'Trae'],
+  },
+  {
+    name: 'CLI Agents',
+    agents: ['OpenCode', 'Gemini CLI', 'Codex', 'Kilo Code', 'OpenClaw'],
+  },
+  {
+    name: 'Emerging',
+    agents: ['Antigravity', 'Kimi Code', 'Qwen Code', 'Pi', 'Hermes'],
+  },
+];
 
 export default function Agents() {
   return (
@@ -42,19 +56,40 @@ export default function Agents() {
           </p>
         </motion.div>
 
-        {/* Agents Grid */}
-        <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-          {siteData.agents.map((agent, index) => (
+        {/* Categorized Agents */}
+        <div className="max-w-4xl mx-auto flex flex-col gap-12">
+          {agentCategories.map((category) => (
             <motion.div
-              key={agent}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              key={category.name}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ scale: 1.05, y: -2 }}
-              className={`px-5 py-3 rounded-xl bg-gradient-to-r ${agentColors[agent] || 'from-rosepine-iris to-rosepine-foam'} text-rosepine-base font-semibold text-sm shadow-lg hover:shadow-xl transition-shadow cursor-default`}
+              transition={{ duration: 0.5 }}
             >
-              {agent}
+              {/* Category Header with subtle divider */}
+              <div className="flex items-center gap-4 mb-6">
+                <h3 className="text-lg font-semibold text-rosepine-iris whitespace-nowrap">
+                  {category.name}
+                </h3>
+                <div className="h-px flex-1 bg-gradient-to-r from-rosepine-highlight-med/60 to-transparent" />
+              </div>
+
+              {/* Agents Grid */}
+              <div className="flex flex-wrap justify-center gap-3">
+                {category.agents.map((agent, index) => (
+                  <motion.div
+                    key={agent}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.05 }}
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    className={`px-5 py-3 rounded-xl bg-gradient-to-r ${agentColors[agent] || 'from-rosepine-iris to-rosepine-foam'} text-rosepine-base font-semibold text-sm shadow-lg hover:shadow-xl transition-shadow cursor-default`}
+                  >
+                    {agent}
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>
