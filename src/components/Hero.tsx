@@ -1,9 +1,11 @@
 import { lazy, Suspense } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { ArrowRight, Code2, Sparkles } from 'lucide-react';
 
 const HeroScene = lazy(() => import('./HeroScene'));
 
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* 3D Background */}
@@ -84,7 +86,7 @@ export default function Hero() {
       {/* Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
         <div className="w-6 h-10 rounded-full border-2 border-rosepine-muted/50 flex items-start justify-center p-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-rosepine-iris animate-bounce" />
+          <div className={`w-1.5 h-1.5 rounded-full bg-rosepine-iris ${reduceMotion ? '' : 'animate-bounce'}`} />
         </div>
       </div>
     </section>
