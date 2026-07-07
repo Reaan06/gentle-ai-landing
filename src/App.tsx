@@ -9,6 +9,7 @@ import SddWorkflow from './components/SddWorkflow';
 import Documentation from './components/Documentation';
 import Guide from './components/Guide';
 import Tribute from './components/Tribute';
+import Faq from './components/Faq';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
       <Documentation />
       <Guide />
       <Tribute />
+      <Faq />
       <Footer />
     </div>
   );
