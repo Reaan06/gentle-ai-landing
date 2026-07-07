@@ -11,6 +11,7 @@ import TuiDemo from './components/TuiDemo';
 import Documentation from './components/Documentation';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
       <Documentation />
       <Faq />
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }

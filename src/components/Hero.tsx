@@ -1,9 +1,40 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import {
+  animate,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight, Code2, Sparkles } from 'lucide-react';
 
 const HeroScene = lazy(() => import('./HeroScene'));
 
+function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const reduceMotion = useReducedMotion();
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (value) => `${Math.round(value)}${suffix}`);
+  const [display, setDisplay] = useState(`0${suffix}`);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setDisplay(`${to}${suffix}`);
+      return;
+    }
+    if (!inView) return;
+    const controls = animate(count, to, { duration: 1.2, ease: 'easeOut' });
+    return () => controls.stop();
+  }, [inView, reduceMotion, count, to, suffix]);
+
+  useEffect(() => rounded.on('change', (value) => setDisplay(value)), [rounded]);
+
+  return <span ref={ref}>{display}</span>;
+}
+
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* 3D Background */}
@@ -65,17 +96,17 @@ export default function Hero() {
         {/* Stats */}
         <div className="mt-16 flex items-center justify-center gap-8 sm:gap-12 text-sm text-rosepine-muted">
           <div className="text-center">
-            <div className="text-2xl font-bold text-rosepine-text">16</div>
+            <div className="text-2xl font-bold text-rosepine-text"><CountUp to={16} /></div>
             <div>Agents</div>
           </div>
           <div className="w-px h-8 bg-rosepine-highlight-med" />
           <div className="text-center">
-            <div className="text-2xl font-bold text-rosepine-text">23+</div>
+            <div className="text-2xl font-bold text-rosepine-text"><CountUp to={23} suffix="+" /></div>
             <div>Skills</div>
           </div>
           <div className="w-px h-8 bg-rosepine-highlight-med" />
           <div className="text-center">
-            <div className="text-2xl font-bold text-rosepine-text">11</div>
+            <div className="text-2xl font-bold text-rosepine-text"><CountUp to={11} /></div>
             <div>SDD Phases</div>
           </div>
         </div>
@@ -84,7 +115,7 @@ export default function Hero() {
       {/* Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
         <div className="w-6 h-10 rounded-full border-2 border-rosepine-muted/50 flex items-start justify-center p-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-rosepine-iris animate-bounce" />
+          <div className={`w-1.5 h-1.5 rounded-full bg-rosepine-iris ${reduceMotion ? '' : 'animate-bounce'}`} />
         </div>
       </div>
     </section>

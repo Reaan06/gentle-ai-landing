@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X, ExternalLink, Code2 } from 'lucide-react';
 
 const navLinks = [
@@ -13,6 +13,29 @@ const navLinks = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.getElementById(link.href.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <nav
@@ -33,15 +56,23 @@ export default function Navbar() {
 
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-3 py-2 rounded-lg text-sm text-rosepine-subtle hover:text-rosepine-text hover:bg-rosepine-highlight-low/50 transition-all"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`px-3 py-2 rounded-lg text-sm transition-all ${
+                    isActive
+                      ? 'text-rosepine-iris bg-rosepine-iris/10'
+                      : 'text-rosepine-subtle hover:text-rosepine-text hover:bg-rosepine-highlight-low/50'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
 
           {/* GitHub Button */}
@@ -80,16 +111,24 @@ export default function Navbar() {
         }`}
       >
         <div className="flex flex-col px-4 py-2">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="px-3 py-3 rounded-lg text-sm text-rosepine-subtle hover:text-rosepine-text hover:bg-rosepine-highlight-low/50 transition-all"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.slice(1);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                aria-current={isActive ? 'true' : undefined}
+                className={`px-3 py-3 rounded-lg text-sm transition-all ${
+                  isActive
+                    ? 'text-rosepine-iris bg-rosepine-iris/10'
+                    : 'text-rosepine-subtle hover:text-rosepine-text hover:bg-rosepine-highlight-low/50'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </div>
       </div>
     </nav>
