@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import LandingProblem from './components/LandingProblem';
 import Features from './components/Features';
 import Agents from './components/Agents';
 import Installation from './components/Installation';
@@ -14,6 +15,7 @@ export default function App() {
     <div className="min-h-screen bg-rosepine-base text-rosepine-text">
       <Navbar />
       <Hero />
+      <LandingProblem />
       <Features />
       <Agents />
       <Installation />
