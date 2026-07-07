@@ -23,7 +23,6 @@ export const siteData = {
       description:
         "Auto-saves decisions, bugs, and context between sessions. Your AI remembers everything.",
       icon: "brain",
-      color: "iris",
     },
     {
       id: "sdd",
@@ -32,7 +31,6 @@ export const siteData = {
       description:
         "Structured workflow: Explore → Propose → Specify → Design → Implement → Verify. 11 phases with isolated sub-agents.",
       icon: "workflow",
-      color: "foam",
     },
     {
       id: "skills",
@@ -41,7 +39,6 @@ export const siteData = {
       description:
         "23+ embedded skills for React 19, Angular, TypeScript, Go, testing, and more. Load them on demand.",
       icon: "puzzle",
-      color: "love",
     },
     {
       id: "mcp",
@@ -50,7 +47,6 @@ export const siteData = {
       description:
         "Context7 for real-time framework docs. Engram for cross-session memory. Connected via Model Context Protocol.",
       icon: "server",
-      color: "gold",
     },
     {
       id: "persona",
@@ -59,7 +55,6 @@ export const siteData = {
       description:
         "A teaching persona that doesn't just complete code — it explains WHY. 15+ years of architectural wisdom.",
       icon: "user",
-      color: "rose",
     },
     {
       id: "agents",
@@ -68,7 +63,6 @@ export const siteData = {
       description:
         "Claude Code, OpenCode, Cursor, Gemini CLI, VS Code Copilot, Codex, Windsurf, and 9 more.",
       icon: "cpu",
-      color: "pine",
     },
   ],
   agents: [

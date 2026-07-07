@@ -11,7 +11,7 @@ const featureMap: Record<string, string[]> = {
 
 export default function Presets() {
   return (
-    <section id="presets" className="py-24 px-4 sm:px-6 lg:px-8 bg-rosepine-surface/30">
+    <section id="presets" className="py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -20,13 +20,10 @@ export default function Presets() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            <span className="text-rosepine-text">Choose Your </span>
-            <span className="bg-gradient-to-r from-rosepine-iris to-rosepine-foam bg-clip-text text-transparent">
-              Preset
-            </span>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary mb-4">
+            Choose Your <span className="text-accent">Preset</span>
           </h2>
-          <p className="text-rosepine-muted">
+          <p className="text-text-secondary">
             Start with a curated bundle or build exactly what you need.
           </p>
         </motion.div>
@@ -39,26 +36,26 @@ export default function Presets() {
             return (
               <div
                 key={preset.name}
-                className={`group relative flex flex-col p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+                className={`group relative flex flex-col p-6 rounded-2xl border transition-colors duration-300 ${
                   isRecommended
-                    ? 'bg-rosepine-iris/10 border-rosepine-iris/50 shadow-xl shadow-rosepine-iris/10'
-                    : 'bg-rosepine-surface/50 border-rosepine-highlight-med/30 hover:border-rosepine-iris/30 hover:shadow-xl hover:shadow-rosepine-iris/10'
+                    ? 'bg-bg-card border-accent'
+                    : 'bg-bg-card border-border hover:border-border-hover'
                 }`}
               >
                 {isRecommended && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-rosepine-iris to-rosepine-foam text-rosepine-base text-xs font-bold">
-                    <Star size={12} className="fill-rosepine-base" />
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1 px-3 py-1 rounded-full bg-accent text-white text-xs font-semibold">
+                    <Star size={12} className="fill-white" />
                     Recommended
                   </span>
                 )}
 
-                <h3 className="text-lg font-bold text-rosepine-text mb-1">
+                <h3 className="text-lg font-semibold text-text-primary mb-1">
                   {preset.label}
                 </h3>
-                <p className="text-sm text-rosepine-iris mb-4">
+                <p className="text-sm text-text-tertiary mb-4">
                   {preset.name}
                 </p>
-                <p className="text-xs text-rosepine-muted mb-5 leading-relaxed">
+                <p className="text-xs text-text-secondary mb-5 leading-relaxed">
                   {preset.description}
                 </p>
 
@@ -67,11 +64,12 @@ export default function Presets() {
                   {features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-center gap-2 text-sm text-rosepine-subtle"
+                      className="flex items-center gap-2 text-sm text-text-secondary"
                     >
                       <Check
                         size={14}
-                        className="flex-shrink-0 text-rosepine-foam"
+                        strokeWidth={2}
+                        className="flex-shrink-0 text-accent"
                       />
                       {feature}
                     </li>

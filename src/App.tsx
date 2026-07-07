@@ -15,7 +15,7 @@ import ScrollToTop from './components/ScrollToTop';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-rosepine-base text-rosepine-text">
+    <div className="min-h-screen bg-bg text-text-primary">
       <Navbar />
       <Hero />
       <LandingProblem />

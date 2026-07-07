@@ -20,7 +20,7 @@ const tuiArt = `╭────────────────────�
 
 export default function TuiDemo() {
   return (
-    <section id="tui-demo" className="py-24 px-4 sm:px-6 lg:px-8">
+    <section id="tui-demo" className="py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -29,13 +29,10 @@ export default function TuiDemo() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            <span className="text-rosepine-text">See the </span>
-            <span className="bg-gradient-to-r from-rosepine-foam to-rosepine-pine bg-clip-text text-transparent">
-              TUI in Action
-            </span>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary mb-4">
+            See the <span className="text-accent">TUI in Action</span>
           </h2>
-          <p className="text-rosepine-muted">
+          <p className="text-text-secondary">
             A clean terminal interface to pick your agent and preset in seconds.
           </p>
         </motion.div>
@@ -46,26 +43,26 @@ export default function TuiDemo() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="rounded-2xl overflow-hidden border border-rosepine-highlight-med/50 bg-rosepine-surface/80 shadow-2xl shadow-rosepine-iris/10"
+          className="rounded-2xl overflow-hidden border border-border bg-[#1c1c1e]"
         >
           {/* Title Bar */}
-          <div className="flex items-center gap-2 px-4 py-3 bg-rosepine-highlight-low/60 border-b border-rosepine-highlight-med/40">
-            <span className="w-3 h-3 rounded-full bg-rosepine-love/80" />
-            <span className="w-3 h-3 rounded-full bg-rosepine-gold/80" />
-            <span className="w-3 h-3 rounded-full bg-rosepine-foam/80" />
-            <span className="ml-2 flex items-center gap-2 text-xs text-rosepine-subtle font-mono">
-              <Terminal size={12} className="text-rosepine-foam" />
+          <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
+            <span className="w-3 h-3 rounded-full bg-[#ff5f57]/80" />
+            <span className="w-3 h-3 rounded-full bg-[#febc2e]/80" />
+            <span className="w-3 h-3 rounded-full bg-[#28c840]/80" />
+            <span className="ml-2 flex items-center gap-2 text-xs text-text-tertiary font-mono">
+              <Terminal size={12} className="text-text-secondary" />
               gentle-ai — Terminal
             </span>
           </div>
 
           {/* Terminal Body */}
           <div className="p-6 overflow-x-auto">
-            <pre className="font-mono text-sm leading-relaxed text-rosepine-foam whitespace-pre [text-shadow:0_0_8px_rgba(156,207,216,0.25)]">
+            <pre className="font-mono text-sm leading-relaxed text-[#30d158] whitespace-pre">
               {tuiArt}
             </pre>
-            <p className="mt-4 font-mono text-sm text-rosepine-iris [text-shadow:0_0_8px_rgba(196,167,231,0.3)]">
-              <span className="text-rosepine-foam">$</span> gentle-ai install --agent claude --preset full-gentleman
+            <p className="mt-4 font-mono text-sm text-text-secondary">
+              <span className="text-text-primary">$</span> gentle-ai install --agent claude --preset full-gentleman
             </p>
           </div>
         </motion.div>

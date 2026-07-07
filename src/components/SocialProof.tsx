@@ -21,7 +21,7 @@ const item: Variants = {
 
 export default function SocialProof() {
   return (
-    <section id="social-proof" className="py-24 px-4 sm:px-6 lg:px-8 bg-rosepine-surface/30">
+    <section id="social-proof" className="py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -30,13 +30,10 @@ export default function SocialProof() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            <span className="text-rosepine-text">Trusted by </span>
-            <span className="bg-gradient-to-r from-rosepine-iris to-rosepine-foam bg-clip-text text-transparent">
-              Developers Worldwide
-            </span>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary mb-4">
+            Trusted by <span className="text-accent">Developers Worldwide</span>
           </h2>
-          <p className="text-rosepine-muted">
+          <p className="text-text-secondary">
             Gentleman Programming — Angular GDE &amp; Microsoft MVP
           </p>
         </motion.div>
@@ -53,15 +50,14 @@ export default function SocialProof() {
             <motion.div
               key={stat.label}
               variants={item}
-              className="group relative p-8 rounded-2xl bg-rosepine-surface/60 border border-rosepine-highlight-med/30 text-center hover:border-rosepine-iris/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-rosepine-iris/10"
+              className="p-8 rounded-2xl bg-bg-card border border-border text-center"
             >
-              <div className="text-4xl sm:text-5xl font-bold mb-2 bg-gradient-to-br from-rosepine-foam to-rosepine-iris bg-clip-text text-transparent">
+              <div className="text-4xl sm:text-5xl font-bold text-text-primary mb-2">
                 {stat.value}
               </div>
-              <p className="text-rosepine-subtle text-sm font-medium">
+              <p className="text-text-tertiary text-sm font-medium">
                 {stat.label}
               </p>
-              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-gradient-to-br from-rosepine-iris/5 to-transparent" />
             </motion.div>
           ))}
         </motion.div>

@@ -13,12 +13,12 @@ function CodeBlock({ code, name }: { code: string; name: string }) {
   };
 
   return (
-    <div className="code-block group">
+    <div className="bg-[#1c1c1e] rounded-xl border border-border p-4">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs text-rosepine-subtle font-medium">{name}</span>
+        <span className="text-xs text-text-secondary font-medium">{name}</span>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1 text-xs text-rosepine-muted hover:text-rosepine-iris transition-colors"
+          className="flex items-center gap-1 text-xs text-text-tertiary hover:text-text-primary transition-colors"
         >
           {copied ? (
             <>
@@ -33,9 +33,7 @@ function CodeBlock({ code, name }: { code: string; name: string }) {
           )}
         </button>
       </div>
-      <pre className="text-sm text-rosepine-foam overflow-x-auto">
-        <code>{code}</code>
-      </pre>
+      <pre className="text-sm text-text-secondary overflow-x-auto"><code>{code}</code></pre>
     </div>
   );
 }
@@ -50,12 +48,12 @@ function StepCode({ code, name }: { code: string; name: string }) {
   };
 
   return (
-    <div className="code-block group">
+    <div className="bg-[#1c1c1e] rounded-xl border border-border p-4">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs text-rosepine-subtle font-medium">{name}</span>
+        <span className="text-xs text-text-secondary font-medium">{name}</span>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1 text-xs text-rosepine-muted hover:text-rosepine-iris transition-colors"
+          className="flex items-center gap-1 text-xs text-text-tertiary hover:text-text-primary transition-colors"
         >
           {copied ? (
             <>
@@ -70,9 +68,7 @@ function StepCode({ code, name }: { code: string; name: string }) {
           )}
         </button>
       </div>
-      <pre className="text-sm text-rosepine-foam overflow-x-auto">
-        <code>{code}</code>
-      </pre>
+      <pre className="text-sm text-text-secondary overflow-x-auto"><code>{code}</code></pre>
     </div>
   );
 }
@@ -119,7 +115,7 @@ export default function Installation() {
   const [activeTab, setActiveTab] = useState<'macos' | 'windows'>('macos');
 
   return (
-    <section id="install" className="py-24 px-4 sm:px-6 lg:px-8">
+    <section id="install" className="py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -128,13 +124,10 @@ export default function Installation() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-rosepine-foam to-rosepine-pine bg-clip-text text-transparent">
-              Install
-            </span>
-            <span className="text-rosepine-text"> in Seconds</span>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary mb-4">
+            Install <span className="text-accent">in Seconds</span>
           </h2>
-          <p className="text-rosepine-muted">
+          <p className="text-text-secondary">
             One command. That's it. Your AI agent is now supercharged.
           </p>
         </motion.div>
@@ -145,13 +138,13 @@ export default function Installation() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="flex justify-center gap-2 mb-8">
+          <div className="flex justify-center gap-8 mb-8 border-b border-border">
             <button
               onClick={() => setActiveTab('macos')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-medium transition-all ${
+              className={`flex items-center gap-2 pb-3 -mb-px border-b-2 font-medium transition-colors ${
                 activeTab === 'macos'
-                  ? 'bg-rosepine-iris text-rosepine-base shadow-lg shadow-rosepine-iris/25'
-                  : 'bg-rosepine-surface text-rosepine-subtle hover:text-rosepine-text border border-rosepine-highlight-med/50'
+                  ? 'border-accent text-text-primary'
+                  : 'border-transparent text-text-secondary hover:text-text-primary'
               }`}
             >
               <Apple size={18} />
@@ -159,10 +152,10 @@ export default function Installation() {
             </button>
             <button
               onClick={() => setActiveTab('windows')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-medium transition-all ${
+              className={`flex items-center gap-2 pb-3 -mb-px border-b-2 font-medium transition-colors ${
                 activeTab === 'windows'
-                  ? 'bg-rosepine-iris text-rosepine-base shadow-lg shadow-rosepine-iris/25'
-                  : 'bg-rosepine-surface text-rosepine-subtle hover:text-rosepine-text border border-rosepine-highlight-med/50'
+                  ? 'border-accent text-text-primary'
+                  : 'border-transparent text-text-secondary hover:text-text-primary'
               }`}
             >
               <Monitor size={18} />
@@ -178,17 +171,17 @@ export default function Installation() {
           </div>
 
           {/* Post Install */}
-          <div className="mt-8 p-6 rounded-2xl bg-rosepine-surface/50 border border-rosepine-highlight-med/30">
-            <h3 className="text-lg font-bold text-rosepine-text mb-3 flex items-center gap-2">
-              <Terminal size={18} className="text-rosepine-iris" />
+          <div className="mt-8 p-6 rounded-2xl bg-bg-card border border-border">
+            <h3 className="text-lg font-semibold text-text-primary mb-3 flex items-center gap-2">
+              <Terminal size={18} className="text-accent" />
               After Installation
             </h3>
-            <div className="space-y-3 text-sm text-rosepine-muted">
+            <div className="space-y-3 text-sm text-text-secondary">
               <p>
-                <span className="text-rosepine-foam font-mono">/sdd-init</span> — Detect your project's stack and testing capabilities
+                <span className="text-accent font-mono">/sdd-init</span> — Detect your project's stack and testing capabilities
               </p>
               <p>
-                <span className="text-rosepine-foam font-mono">gentle-ai skill-registry refresh</span> — Scan and index installed skills
+                <span className="text-accent font-mono">gentle-ai skill-registry refresh</span> — Scan and index installed skills
               </p>
             </div>
           </div>
@@ -200,12 +193,10 @@ export default function Installation() {
             viewport={{ once: true }}
             className="mt-16"
           >
-            <h3 className="text-2xl font-bold text-rosepine-text mb-2 text-center">
-              <span className="bg-gradient-to-r from-rosepine-love to-rosepine-rose bg-clip-text text-transparent">
-                Quick Start
-              </span>
+            <h3 className="text-2xl font-bold tracking-tight text-text-primary mb-2 text-center">
+              Quick <span className="text-accent">Start</span>
             </h3>
-            <p className="text-rosepine-muted text-center mb-10">
+            <p className="text-text-secondary text-center mb-10">
               From zero to supercharged in 5 minutes.
             </p>
 
@@ -213,30 +204,30 @@ export default function Installation() {
               {quickStartSteps.map((step, index) => (
                 <motion.div
                   key={step.number}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                   className="relative"
                 >
                   <div className="flex gap-4">
                     <div className="flex-shrink-0">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rosepine-love to-rosepine-rose flex items-center justify-center text-rosepine-base font-bold">
+                      <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white font-semibold">
                         {step.number}
                       </div>
                     </div>
                     <div className="flex-1">
-                      <h4 className="text-xl font-bold text-rosepine-text mb-2">
+                      <h4 className="text-xl font-semibold text-text-primary mb-2">
                         {step.title}
                       </h4>
-                      <p className="text-rosepine-muted mb-4">
+                      <p className="text-text-secondary mb-4">
                         {step.description}
                       </p>
                       <StepCode code={step.code} name={step.codeName} />
                     </div>
                   </div>
                   {index < quickStartSteps.length - 1 && (
-                    <div className="absolute left-5 top-12 w-0.5 h-8 bg-gradient-to-b from-rosepine-love to-transparent" />
+                    <div className="absolute left-5 top-12 w-px h-8 bg-border" />
                   )}
                 </motion.div>
               ))}
@@ -246,15 +237,15 @@ export default function Installation() {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="mt-12 p-6 rounded-2xl bg-rosepine-love/10 border border-rosepine-love/30 flex items-start gap-4"
+              className="mt-12 p-6 rounded-2xl bg-bg-card border border-border flex items-start gap-4"
             >
-              <CheckCircle2 size={24} className="text-rosepine-love flex-shrink-0 mt-0.5" />
+              <CheckCircle2 size={24} className="text-accent flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-bold text-rosepine-text mb-1 flex items-center gap-2">
+                <h4 className="font-semibold text-text-primary mb-1 flex items-center gap-2">
                   You're all set!
-                  <Zap size={16} className="text-rosepine-gold" />
+                  <Zap size={16} className="text-accent" />
                 </h4>
-                <p className="text-sm text-rosepine-muted">
+                <p className="text-sm text-text-secondary">
                   Your AI agent now has persistent memory, structured workflows, curated skills, and a senior architect persona. Start building something amazing.
                 </p>
               </div>

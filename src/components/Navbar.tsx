@@ -40,17 +40,14 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Main navigation"
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-rosepine-base/80 backdrop-blur-xl border-b border-rosepine-highlight-med/50 shadow-lg shadow-rosepine-base/50"
+      className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b border-border"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-rosepine-iris to-rosepine-foam flex items-center justify-center text-rosepine-base font-bold text-sm group-hover:scale-110 transition-transform">
-              G
-            </div>
-            <span className="font-bold text-lg text-rosepine-text">
-              Gentle<span className="text-rosepine-iris">AI</span>
+            <span className="font-bold text-lg text-text-primary tracking-tight">
+              Gentle<span className="text-accent">AI</span>
             </span>
           </a>
 
@@ -63,10 +60,10 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`px-3 py-2 rounded-lg text-sm transition-all ${
+                  className={`px-3 py-2 rounded-lg text-sm transition-colors ${
                     isActive
-                      ? 'text-rosepine-iris bg-rosepine-iris/10'
-                      : 'text-rosepine-subtle hover:text-rosepine-text hover:bg-rosepine-highlight-low/50'
+                      ? 'text-text-primary'
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   {link.label}
@@ -81,11 +78,11 @@ export default function Navbar() {
               href="https://github.com/Gentleman-Programming/gentle-ai"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-rosepine-highlight-med/50 text-rosepine-text hover:bg-rosepine-iris/20 hover:text-rosepine-iris transition-all text-sm font-medium"
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-white text-sm font-medium hover:bg-accent-hover transition-colors"
             >
               <Code2 size={16} />
               GitHub
-              <ExternalLink size={12} className="opacity-50" />
+              <ExternalLink size={12} className="opacity-60" />
             </a>
           </div>
 
@@ -96,7 +93,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen((open) => !open)}
-            className="md:hidden p-2 rounded-lg text-rosepine-subtle hover:text-rosepine-text hover:bg-rosepine-highlight-low/50 transition-all"
+            className="md:hidden p-2 rounded-lg text-text-secondary hover:text-text-primary transition-colors"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -106,7 +103,7 @@ export default function Navbar() {
       {/* Mobile Menu Panel */}
       <div
         id="mobile-menu"
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out border-t border-rosepine-highlight-med/50 bg-rosepine-base/95 backdrop-blur-xl ${
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out bg-black border-b border-border ${
           mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
@@ -119,10 +116,10 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 aria-current={isActive ? 'true' : undefined}
-                className={`px-3 py-3 rounded-lg text-sm transition-all ${
+                className={`px-3 py-3 rounded-lg text-sm transition-colors ${
                   isActive
-                    ? 'text-rosepine-iris bg-rosepine-iris/10'
-                    : 'text-rosepine-subtle hover:text-rosepine-text hover:bg-rosepine-highlight-low/50'
+                    ? 'text-text-primary'
+                    : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {link.label}

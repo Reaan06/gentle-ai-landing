@@ -33,7 +33,7 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -42,38 +42,33 @@ export default function Faq() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            <span className="text-rosepine-text">Frequently Asked </span>
-            <span className="bg-gradient-to-r from-rosepine-foam to-rosepine-pine bg-clip-text text-transparent">
-              Questions
-            </span>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary mb-4">
+            Frequently Asked <span className="text-accent">Questions</span>
           </h2>
-          <p className="text-rosepine-muted">
+          <p className="text-text-secondary">
             Everything you need to know before getting started.
           </p>
         </motion.div>
 
         {/* Accordion */}
-        <div className="space-y-3">
+        <div className="divide-y divide-border border-y border-border">
           {faqs.map((faq, index) => {
             const isOpen = open === index;
             return (
-              <div
-                key={faq.question}
-                className="rounded-2xl bg-rosepine-surface/50 border border-rosepine-highlight-med/30 overflow-hidden"
-              >
+              <div key={faq.question}>
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : index)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left hover:bg-rosepine-highlight-low/40 transition-colors"
+                  className="w-full flex items-center justify-between gap-4 px-2 py-5 text-left hover:bg-bg-card/40 transition-colors"
                 >
-                  <span className="font-medium text-rosepine-text">
+                  <span className="font-medium text-text-primary">
                     {faq.question}
                   </span>
                   <ChevronDown
                     size={18}
-                    className={`flex-shrink-0 text-rosepine-iris transition-transform duration-300 ${
+                    strokeWidth={1.5}
+                    className={`flex-shrink-0 text-text-tertiary transition-transform duration-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -87,7 +82,7 @@ export default function Faq() {
                       transition={{ duration: 0.3, ease: 'easeInOut' }}
                       className="overflow-hidden"
                     >
-                      <p className="px-6 pb-5 text-sm text-rosepine-muted leading-relaxed">
+                      <p className="px-2 pb-5 text-sm text-text-secondary leading-relaxed">
                         {faq.answer}
                       </p>
                     </motion.div>

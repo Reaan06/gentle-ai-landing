@@ -1,21 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-rosepine-base: #191724;
-  --color-rosepine-surface: #1f1d2e;
-  --color-rosepine-overlay: #26233a;
-  --color-rosepine-muted: #6e6a86;
-  --color-rosepine-subtle: #908caa;
-  --color-rosepine-text: #e0def4;
-  --color-rosepine-love: #eb6f92;
-  --color-rosepine-gold: #f6c177;
-  --color-rosepine-rose: #ebbcba;
-  --color-rosepine-pine: #31748f;
-  --color-rosepine-foam: #9ccfd8;
-  --color-rosepine-iris: #c4a7e7;
-  --color-rosepine-highlight-low: #21202e;
-  --color-rosepine-highlight-med: #403d52;
-  --color-rosepine-highlight-high: #524f67;
+  --color-bg: #000000;
+  --color-bg-elevated: #0a0a0a;
+  --color-bg-card: #111111;
+  --color-bg-card-hover: #1a1a1a;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.6);
+  --color-text-tertiary: rgba(255, 255, 255, 0.35);
+  --color-accent: #2997ff;
+  --color-accent-hover: #4da6ff;
+  --color-accent-subtle: rgba(41, 151, 255, 0.1);
 }
 
 html {
@@ -33,47 +30,33 @@ html {
 }
 
 body {
-  background-color: #191724;
-  color: #e0def4;
+  background-color: #000000;
+  color: #ffffff;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
+/* Dark theme scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #191724;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #6e6a86;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #908caa;
+  background: rgba(255, 255, 255, 0.25);
 }
 
-/* Code block styling */
-.code-block {
-  background: #1f1d2e;
-  border: 1px solid #403d52;
-  border-radius: 12px;
-  padding: 1rem;
-  overflow-x: auto;
-}
-
-/* Glow effects */
-.glow-love {
-  box-shadow: 0 0 20px rgba(235, 111, 146, 0.3);
-}
-
-.glow-iris {
-  box-shadow: 0 0 20px rgba(196, 167, 231, 0.3);
-}
-
-.glow-foam {
-  box-shadow: 0 0 20px rgba(156, 207, 216, 0.3);
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) #000000;
 }

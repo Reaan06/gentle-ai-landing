@@ -3,34 +3,37 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
+const ACCENT = "#2997ff";
+
 function GentleCore() {
   const meshRef = useRef<THREE.Mesh>(null);
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     if (meshRef.current) {
-      meshRef.current.rotation.y = t * 0.15;
-      meshRef.current.rotation.x = Math.sin(t * 0.1) * 0.1;
+      meshRef.current.rotation.y = t * 0.1;
+      meshRef.current.rotation.x = Math.sin(t * 0.08) * 0.08;
     }
   });
 
   return (
-    <Float speed={1.5} rotationIntensity={0.3} floatIntensity={0.8}>
+    <Float speed={1.2} rotationIntensity={0.2} floatIntensity={0.5}>
       <mesh ref={meshRef}>
-        <icosahedronGeometry args={[2, 4]} />
+        <icosahedronGeometry args={[2, 1]} />
         <meshStandardMaterial
-          color="#c4a7e7"
-          emissive="#c4a7e7"
-          emissiveIntensity={0.3}
-          metalness={0.3}
-          roughness={0.4}
+          color={ACCENT}
+          emissive={ACCENT}
+          emissiveIntensity={0.12}
+          wireframe
+          transparent
+          opacity={0.5}
         />
       </mesh>
     </Float>
   );
 }
 
-function OrbitRing({ radius, speed, color }: { radius: number; speed: number; color: string }) {
+function OrbitRing({ radius, speed }: { radius: number; speed: number }) {
   const ringRef = useRef<THREE.Mesh>(null);
 
   useFrame((state) => {
@@ -43,8 +46,14 @@ function OrbitRing({ radius, speed, color }: { radius: number; speed: number; co
 
   return (
     <mesh ref={ringRef}>
-      <torusGeometry args={[radius, 0.02, 16, 100]} />
-      <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.5} />
+      <torusGeometry args={[radius, 0.015, 16, 100]} />
+      <meshStandardMaterial
+        color={ACCENT}
+        emissive={ACCENT}
+        emissiveIntensity={0.25}
+        transparent
+        opacity={0.35}
+      />
     </mesh>
   );
 }
@@ -55,14 +64,14 @@ function FloatingParticles() {
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     if (particlesRef.current) {
-      particlesRef.current.rotation.y = t * 0.05;
-      particlesRef.current.rotation.x = t * 0.03;
+      particlesRef.current.rotation.y = t * 0.04;
+      particlesRef.current.rotation.x = t * 0.02;
     }
   });
 
   const positions = useMemo(() => {
-    const pos = new Float32Array(500 * 3);
-    for (let i = 0; i < 500; i++) {
+    const pos = new Float32Array(400 * 3);
+    for (let i = 0; i < 400; i++) {
       const radius = 4 + Math.random() * 6;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
@@ -76,16 +85,13 @@ function FloatingParticles() {
   return (
     <points ref={particlesRef}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         size={0.02}
-        color="#c4a7e7"
+        color="#ffffff"
         transparent
-        opacity={0.6}
+        opacity={0.25}
         sizeAttenuation
       />
     </points>
@@ -99,28 +105,19 @@ export default function HeroScene() {
       dpr={[1, 2]}
       performance={{ min: 0.5 }}
     >
-      <color attach="background" args={["#191724"]} />
-      <ambientLight intensity={0.3} />
-      <directionalLight position={[5, 5, 5]} intensity={0.8} />
-      <pointLight position={[-5, -5, 5]} intensity={0.5} color="#eb6f92" />
-      <pointLight position={[5, -5, -5]} intensity={0.5} color="#9ccfd8" />
+      <color attach="background" args={["#000000"]} />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[5, 5, 5]} intensity={0.6} />
 
       <GentleCore />
 
-      <OrbitRing radius={3.2} speed={0.3} color="#c4a7e7" />
-      <OrbitRing radius={3.8} speed={-0.2} color="#9ccfd8" />
-      <OrbitRing radius={4.4} speed={0.15} color="#eb6f92" />
+      <OrbitRing radius={3.2} speed={0.3} />
+      <OrbitRing radius={3.8} speed={-0.2} />
+      <OrbitRing radius={4.4} speed={0.15} />
 
       <FloatingParticles />
 
-      <Sparkles
-        count={100}
-        scale={10}
-        size={2}
-        speed={0.4}
-        color="#f6c177"
-        opacity={0.5}
-      />
+      <Sparkles count={60} scale={10} size={1.5} speed={0.3} color="#ffffff" opacity={0.3} />
     </Canvas>
   );
 }

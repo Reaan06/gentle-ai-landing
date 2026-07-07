@@ -1,24 +1,5 @@
 import { motion } from 'framer-motion';
 
-const agentColors: Record<string, string> = {
-  'Claude Code': 'from-orange-400 to-amber-500',
-  'OpenCode': 'from-violet-400 to-purple-500',
-  'Cursor': 'from-blue-400 to-cyan-500',
-  'Gemini CLI': 'from-blue-500 to-indigo-500',
-  'VS Code Copilot': 'from-teal-400 to-emerald-500',
-  'Codex': 'from-green-400 to-lime-500',
-  'Windsurf': 'from-cyan-400 to-sky-500',
-  'Kilo Code': 'from-pink-400 to-rose-500',
-  'Antigravity': 'from-purple-400 to-fuchsia-500',
-  'Kimi Code': 'from-rosepine-iris to-rosepine-foam',
-  'Qwen Code': 'from-rosepine-foam to-rosepine-pine',
-  'Kiro IDE': 'from-rosepine-gold to-amber-500',
-  'OpenClaw': 'from-rosepine-love to-pink-500',
-  'Trae': 'from-rosepine-rose to-red-500',
-  'Pi': 'from-emerald-400 to-teal-500',
-  'Hermes': 'from-amber-400 to-orange-500',
-};
-
 const agentCategories: { name: string; agents: string[] }[] = [
   {
     name: 'IDE Agents',
@@ -36,8 +17,8 @@ const agentCategories: { name: string; agents: string[] }[] = [
 
 export default function Agents() {
   return (
-    <section id="agents" className="py-24 px-4 sm:px-6 lg:px-8 bg-rosepine-surface/30">
-      <div className="max-w-7xl mx-auto">
+    <section id="agents" className="py-32 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -45,13 +26,10 @@ export default function Agents() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            <span className="text-rosepine-text">Supports </span>
-            <span className="bg-gradient-to-r from-rosepine-love to-rosepine-gold bg-clip-text text-transparent">
-              16 Agents
-            </span>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary mb-4">
+            Supports <span className="text-accent">16 Agents</span>
           </h2>
-          <p className="text-rosepine-muted max-w-2xl mx-auto">
+          <p className="text-text-secondary max-w-2xl mx-auto leading-relaxed">
             One ecosystem, every agent. Gentle-AI works with the tools you already love.
           </p>
         </motion.div>
@@ -66,28 +44,24 @@ export default function Agents() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              {/* Category Header with subtle divider */}
-              <div className="flex items-center gap-4 mb-6">
-                <h3 className="text-lg font-semibold text-rosepine-iris whitespace-nowrap">
-                  {category.name}
-                </h3>
-                <div className="h-px flex-1 bg-gradient-to-r from-rosepine-highlight-med/60 to-transparent" />
-              </div>
+              {/* Category Header */}
+              <h3 className="text-xs uppercase tracking-wider text-text-tertiary mb-5">
+                {category.name}
+              </h3>
 
               {/* Agents Grid */}
-              <div className="flex flex-wrap justify-center gap-3">
+              <div className="flex flex-wrap gap-3">
                 {category.agents.map((agent, index) => (
-                  <motion.div
+                  <motion.span
                     key={agent}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.05 }}
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    className={`px-5 py-3 rounded-xl bg-gradient-to-r ${agentColors[agent] || 'from-rosepine-iris to-rosepine-foam'} text-rosepine-base font-semibold text-sm shadow-lg hover:shadow-xl transition-shadow cursor-default`}
+                    transition={{ delay: index * 0.04, duration: 0.4 }}
+                    className="px-4 py-2 rounded-full bg-bg-card border border-border text-sm text-text-secondary hover:border-accent hover:text-text-primary transition-colors cursor-default"
                   >
                     {agent}
-                  </motion.div>
+                  </motion.span>
                 ))}
               </div>
             </motion.div>
@@ -99,7 +73,7 @@ export default function Agents() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center mt-8 text-rosepine-muted text-sm"
+          className="text-center mt-8 text-text-tertiary text-sm"
         >
           ...and more added with every release
         </motion.p>
