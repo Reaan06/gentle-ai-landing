@@ -4,6 +4,7 @@ import LandingProblem from './components/LandingProblem';
 import Features from './components/Features';
 import SocialProof from './components/SocialProof';
 import Agents from './components/Agents';
+import Presets from './components/Presets';
 import Installation from './components/Installation';
 import SddWorkflow from './components/SddWorkflow';
 import Documentation from './components/Documentation';
@@ -21,6 +22,7 @@ export default function App() {
       <Features />
       <SocialProof />
       <Agents />
+      <Presets />
       <Installation />
       <SddWorkflow />
       <Documentation />
