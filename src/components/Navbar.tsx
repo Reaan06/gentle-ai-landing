@@ -7,7 +7,7 @@ const navLinks = [
   { href: '#install', label: 'Install' },
   { href: '#sdd', label: 'SDD' },
   { href: '#docs', label: 'Docs' },
-  { href: '#guide', label: 'Guide' },
+  { href: '#faq', label: 'FAQ' },
   { href: '#creator', label: 'Creator' },
 ];
 

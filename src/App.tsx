@@ -2,12 +2,14 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import LandingProblem from './components/LandingProblem';
 import Features from './components/Features';
+import SocialProof from './components/SocialProof';
 import Agents from './components/Agents';
+import Presets from './components/Presets';
 import Installation from './components/Installation';
 import SddWorkflow from './components/SddWorkflow';
+import TuiDemo from './components/TuiDemo';
 import Documentation from './components/Documentation';
-import Guide from './components/Guide';
-import Tribute from './components/Tribute';
+import Faq from './components/Faq';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -17,12 +19,14 @@ export default function App() {
       <Hero />
       <LandingProblem />
       <Features />
+      <SocialProof />
       <Agents />
+      <Presets />
       <Installation />
       <SddWorkflow />
+      <TuiDemo />
       <Documentation />
-      <Guide />
-      <Tribute />
+      <Faq />
       <Footer />
     </div>
   );
