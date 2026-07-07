@@ -7,6 +7,7 @@ import Agents from './components/Agents';
 import Presets from './components/Presets';
 import Installation from './components/Installation';
 import SddWorkflow from './components/SddWorkflow';
+import TuiDemo from './components/TuiDemo';
 import Documentation from './components/Documentation';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
@@ -23,6 +24,7 @@ export default function App() {
       <Presets />
       <Installation />
       <SddWorkflow />
+      <TuiDemo />
       <Documentation />
       <Faq />
       <Footer />
