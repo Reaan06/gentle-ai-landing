@@ -8,7 +8,6 @@ import Presets from './components/Presets';
 import Installation from './components/Installation';
 import SddWorkflow from './components/SddWorkflow';
 import Documentation from './components/Documentation';
-import Tribute from './components/Tribute';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
 
@@ -25,7 +24,6 @@ export default function App() {
       <Installation />
       <SddWorkflow />
       <Documentation />
-      <Tribute />
       <Faq />
       <Footer />
     </div>
