@@ -1,12 +1,16 @@
+import { lazy, Suspense } from 'react';
 import { ArrowRight, Code2, Sparkles } from 'lucide-react';
-import HeroScene from './HeroScene';
+
+const HeroScene = lazy(() => import('./HeroScene'));
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* 3D Background */}
       <div className="absolute inset-0 z-0">
-        <HeroScene />
+        <Suspense fallback={<div className="absolute inset-0 bg-rosepine-base" />}>
+          <HeroScene />
+        </Suspense>
       </div>
 
       {/* Gradient Overlay */}
