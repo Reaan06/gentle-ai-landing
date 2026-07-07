@@ -1,0 +1,27 @@
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Features from './components/Features';
+import Agents from './components/Agents';
+import Installation from './components/Installation';
+import SddWorkflow from './components/SddWorkflow';
+import Documentation from './components/Documentation';
+import Guide from './components/Guide';
+import Tribute from './components/Tribute';
+import Footer from './components/Footer';
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-rosepine-base text-rosepine-text">
+      <Navbar />
+      <Hero />
+      <Features />
+      <Agents />
+      <Installation />
+      <SddWorkflow />
+      <Documentation />
+      <Guide />
+      <Tribute />
+      <Footer />
+    </div>
+  );
+}
