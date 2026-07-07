@@ -2,6 +2,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import LandingProblem from './components/LandingProblem';
 import Features from './components/Features';
+import SocialProof from './components/SocialProof';
 import Agents from './components/Agents';
 import Installation from './components/Installation';
 import SddWorkflow from './components/SddWorkflow';
@@ -17,6 +18,7 @@ export default function App() {
       <Hero />
       <LandingProblem />
       <Features />
+      <SocialProof />
       <Agents />
       <Installation />
       <SddWorkflow />
